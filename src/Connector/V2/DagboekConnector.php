@@ -18,7 +18,7 @@ class DagboekConnector extends BaseConnector
     /**
      * @return iterable<Model\Dagboek>
      */
-    public function findAll(?ODataRequestDataInterface $ODataRequestData = null, bool $fetchAll = false, iterable $previousResults = null): iterable
+    public function findAll(?ODataRequestDataInterface $ODataRequestData = null, bool $fetchAll = false, ?iterable $previousResults = null): iterable
     {
         $request = new Request\DagboekRequest();
         $mapper = new Mapper\DagboekMapper();

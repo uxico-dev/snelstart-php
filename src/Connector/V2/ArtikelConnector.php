@@ -32,7 +32,7 @@ class ArtikelConnector extends BaseConnector
     /**
      * @return iterable<Model\Artikel>
      */
-    public function findAll(?ODataRequestData $ODataRequestData = null, bool $fetchAll = false, iterable $previousResults = null, ?Model\Relatie $relatie = null, ?int $aantal = null): iterable
+    public function findAll(?ODataRequestData $ODataRequestData = null, bool $fetchAll = false, ?iterable $previousResults = null, ?Model\Relatie $relatie = null, ?int $aantal = null): iterable
     {
         $artikelRequest = new Request\ArtikelRequest();
         $artikelMapper = new Mapper\ArtikelMapper();

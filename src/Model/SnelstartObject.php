@@ -8,6 +8,9 @@ namespace SnelstartPHP\Model;
 
 use Ramsey\Uuid\UuidInterface;
 
+/**
+ * @phpstan-consistent-constructor
+ */
 abstract class SnelstartObject extends BaseObject
 {
     /**

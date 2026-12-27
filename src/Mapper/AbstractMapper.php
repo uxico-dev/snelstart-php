@@ -13,6 +13,9 @@ use SnelstartPHP\Model\SnelstartObject;
 use SnelstartPHP\Snelstart;
 use SnelstartPHP\Utils;
 
+/**
+ * @phpstan-consistent-constructor
+ */
 abstract class AbstractMapper
 {
     /**

@@ -9,6 +9,9 @@ use SnelstartPHP\Model\SnelstartObject;
 use SnelstartPHP\Serializer\RequestSerializerInterface;
 use SnelstartPHP\Serializer\SnelstartRequestRequestSerializer;
 
+/**
+ * @phpstan-consistent-constructor
+ */
 abstract class BaseRequest
 {
     /**
