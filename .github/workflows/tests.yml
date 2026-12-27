@@ -34,6 +34,7 @@ jobs:
               with:
                   php-version: ${{ matrix.php }}
                   extensions: bcmath, curl, dom, intl, json, libxml, mbstring
+                  ini-values: error_reporting=-1, display_errors=On
                   coverage: none
 
             - name: Setup problem matchers
