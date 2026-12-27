@@ -172,12 +172,12 @@ No automated fixer (no PHP-CS-Fixer, no PHPCS config). Follow the existing style
 
 ## CI
 
-GitHub Actions (`.github/workflows/tests.yml`) tests against:
-- PHP: **7.2, 7.3, 7.4, 8.0, 8.1**
-- Stability: **prefer-stable** and **prefer-lowest**
+GitHub Actions (`.github/workflows/tests.yml`) runs on every pull request and on pushes to `master`. It tests against:
+- **prefer-stable**: PHP 7.2 up to and including 8.5
+- **prefer-lowest**: PHP 7.2 up to and including 8.0
 
 All of the following must pass before merging:
 1. `composer validate --strict`
 2. PHP lint (`php -l` on all files)
 3. `vendor/bin/phpunit --fail-on-risky`
-4. `vendor/bin/phpstan analyse --level 0 src tests`
+4. `vendor/bin/phpstan analyse --level 0 src tests` (on PHP 8.5; known errors are in `phpstan-baseline.neon`)

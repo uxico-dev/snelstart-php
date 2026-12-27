@@ -1,27 +1,41 @@
 name: Tests
 
-on: [push, pull_request]
+on:
+    push:
+        branches: [master]
+    pull_request:
+
+permissions:
+    contents: read
 
 jobs:
     test:
         runs-on: ubuntu-latest
         strategy:
-            fail-fast: true
+            fail-fast: false
             matrix:
-                php: [7.2, 7.3, 7.4, 8.0, 8.1]
-                stability: [prefer-lowest, prefer-stable]
+                php: ['7.2', '7.3', '7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5']
+                stability: [prefer-stable]
+                # The lowest allowed ramsey/uuid, moneyphp/money and myclabs/php-enum
+                # print deprecations on PHP 8.1 and up, which fails the tests.
+                include:
+                    - { php: '7.2', stability: prefer-lowest }
+                    - { php: '7.3', stability: prefer-lowest }
+                    - { php: '7.4', stability: prefer-lowest }
+                    - { php: '8.0', stability: prefer-lowest }
 
         name: PHP ${{ matrix.php }} - ${{ matrix.stability }}
 
         steps:
             - name: Checkout code
-              uses: actions/checkout@v3
+              uses: actions/checkout@v7
 
             - name: Setup PHP
               uses: shivammathur/setup-php@v2
               with:
                   php-version: ${{ matrix.php }}
-                  extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, bcmath, soap, intl, gd, exif, iconv, imagick, fileinfo
+                  extensions: bcmath, curl, dom, intl, json, libxml, mbstring
+                  ini-values: error_reporting=-1, display_errors=On
                   coverage: none
 
             - name: Setup problem matchers
@@ -41,8 +55,22 @@ jobs:
             - name: Execute tests
               run: vendor/bin/phpunit --fail-on-risky
 
-            - name: Analyse files with phpstan
-              run: vendor/bin/phpstan analyse --level 0 src tests
+    static-analysis:
+        runs-on: ubuntu-latest
+        name: PHPStan
 
-            - name: Analyse files with psalm
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v7
+
+            - name: Setup PHP
+              uses: shivammathur/setup-php@v2
+              with:
+                  php-version: '8.5'
+                  coverage: none
+
+            - name: Install dependencies
+              run: composer update --prefer-stable --prefer-dist --no-interaction
+
+            - name: Analyse files with phpstan
               run: vendor/bin/phpstan analyse --level 0 src tests

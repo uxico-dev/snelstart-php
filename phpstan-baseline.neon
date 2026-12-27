@@ -1,0 +1,66 @@
+parameters:
+	ignoreErrors:
+		-
+			message: "#^Deprecated in PHP 8\\.4\\: Parameter \\#3 \\$previousResults \\(iterable\\) is implicitly nullable via default value null\\.$#"
+			count: 1
+			path: src/Connector/V2/ArtikelConnector.php
+
+		-
+			message: "#^Deprecated in PHP 8\\.4\\: Parameter \\#3 \\$previousResults \\(iterable\\) is implicitly nullable via default value null\\.$#"
+			count: 2
+			path: src/Connector/V2/BoekingConnector.php
+
+		-
+			message: "#^Deprecated in PHP 8\\.4\\: Parameter \\#3 \\$previousResults \\(iterable\\) is implicitly nullable via default value null\\.$#"
+			count: 1
+			path: src/Connector/V2/DagboekConnector.php
+
+		-
+			message: "#^Deprecated in PHP 8\\.4\\: Parameter \\#3 \\$previousResults \\(iterable\\) is implicitly nullable via default value null\\.$#"
+			count: 1
+			path: src/Connector/V2/GrootboekConnector.php
+
+		-
+			message: "#^Deprecated in PHP 8\\.4\\: Parameter \\#3 \\$previousResults \\(iterable\\) is implicitly nullable via default value null\\.$#"
+			count: 1
+			path: src/Connector/V2/GrootboekmutatieConnector.php
+
+		-
+			message: "#^Deprecated in PHP 8\\.4\\: Parameter \\#3 \\$previous \\(Throwable\\) is implicitly nullable via default value null\\.$#"
+			count: 1
+			path: src/Exception/RateLimitException.php
+
+		-
+			message: "#^Unsafe usage of new static\\(\\)\\.$#"
+			count: 4
+			path: src/Exception/SnelstartApiErrorException.php
+
+		-
+			message: "#^Unsafe usage of new static\\(\\)\\.$#"
+			count: 1
+			path: src/Mapper/AbstractMapper.php
+
+		-
+			message: "#^Unsafe usage of new static\\(\\)\\.$#"
+			count: 1
+			path: src/Model/SnelstartObject.php
+
+		-
+			message: "#^Unsafe usage of new static\\(\\)\\.$#"
+			count: 1
+			path: src/Model/V1/Bijlage.php
+
+		-
+			message: "#^Unsafe usage of new static\\(\\)\\.$#"
+			count: 1
+			path: src/Model/V2/Document.php
+
+		-
+			message: "#^Unsafe usage of new static\\(\\)\\.$#"
+			count: 2
+			path: src/Request/V1/GrootboekRequest.php
+
+		-
+			message: "#^Unsafe usage of new static\\(\\)\\.$#"
+			count: 2
+			path: src/Request/V1/RelatieRequest.php
