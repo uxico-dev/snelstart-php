@@ -49,7 +49,7 @@ abstract class AbstractMapper
 
     protected function getMoney(string $money): Money
     {
-        return new Money(intval(floatval($money) * 100), Snelstart::getCurrency());
+        return new Money((int) round(floatval($money) * 100), Snelstart::getCurrency());
     }
 
     /**
