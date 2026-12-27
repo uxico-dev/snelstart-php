@@ -12,10 +12,10 @@ A standalone PHP client library for the **Snelstart B2B accounting API**. No fra
 
 ```
 src/
-  Connector/      # Orchestration: calls Request builders + Mappers (V1 deprecated, V2 active)
+  Connector/      # Orchestration: calls Request builders + Mappers (V2/ implementations)
   Exception/      # 10 custom exception classes
   Mapper/         # Response array → Model hydration (AbstractMapper + V2/ implementations)
-  Model/          # Domain DTOs (V2/ active; V1/ deprecated)
+  Model/          # Domain DTOs (V2/ + shared models)
   Request/        # PSR-7 request builders (BaseRequest + V2/ implementations)
   Secure/         # Auth: tokens, connections, connectors, BearerToken/
   Serializer/     # Model → array serialization for API write requests

@@ -1,17 +1,20 @@
 # Snelstart B2B API
 
 PHP client library to use the Snelstart B2B API.
-[![Build Status](https://travis-ci.com/iwd-nl/snelstart-php.svg?branch=master)](https://travis-ci.com/iwd-nl/snelstart-php)
+[![Tests](https://github.com/uxico-dev/snelstart-php/actions/workflows/tests.yml/badge.svg?branch=master)](https://github.com/uxico-dev/snelstart-php/actions/workflows/tests.yml)
 
 __Note that this library is not created, or maintained, by Snelstart.__
 
 # Pre-word
-This release will support both version 1 and version 2. Version 1 is considered deprecated, as Snelstart does not activly promote it anymore. Instructions on how to upgrade will be added when the next release takes place.
+This is a fork of [iwd-nl/snelstart-php](https://github.com/iwd-nl/snelstart-php) with extra connectors and fixes.
+
+This library only supports version 2 of the API. Version 1 is no longer available at Snelstart. See [UPGRADE.md](UPGRADE.md) if you still use the classes for version 1.
 
 # Installation
-Installation is easy as 1, 2, 3 thanks to Composer.
+This fork is not on Packagist, so add the repository first. It keeps the name of the original package and requires PHP 7.2 or higher.
 ```bash
-composer require iwd-nl/snelstart-php
+composer config repositories.snelstart-php vcs https://github.com/uxico-dev/snelstart-php
+composer require iwd-nl/snelstart-php:dev-master
 ```
 
 # Usage
@@ -37,7 +40,7 @@ $connection = new \SnelstartPHP\Secure\V2Connector(
 _Please note that there is also a class named `SnelstartPHP\Secure\CachedAccessTokenConnection` for when you are done with developing. This will automatically take care of renewing expired access tokens. _
 
 ### Check if you are really authenticated
-We implemented the `EchoConnector` to test to see if you are authenticated.
+We implemented the `SnelstartPHP\Connector\V2\EchoConnector` to test to see if you are authenticated.
 
 ## Fetch data
 For an example see ``var/doc/v2/inkoopboeking_find_all.php``
