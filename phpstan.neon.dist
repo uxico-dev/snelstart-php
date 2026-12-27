@@ -1,4 +1,0 @@
-parameters:
-    featureToggles:
-        # PHPStan 1.x does not check @phpstan-consistent-constructor without this toggle.
-        consistentConstructor: true
