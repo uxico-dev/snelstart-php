@@ -16,7 +16,8 @@ jobs:
             matrix:
                 php: ['7.2', '7.3', '7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5']
                 stability: [prefer-stable]
-                # The lowest allowed ramsey/uuid prints deprecations on PHP 8.1 and up, which fails the tests.
+                # The lowest allowed ramsey/uuid, moneyphp/money and myclabs/php-enum
+                # print deprecations on PHP 8.1 and up, which fails the tests.
                 include:
                     - { php: '7.2', stability: prefer-lowest }
                     - { php: '7.3', stability: prefer-lowest }
