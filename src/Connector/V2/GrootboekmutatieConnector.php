@@ -32,7 +32,7 @@ class GrootboekmutatieConnector extends BaseConnector
     /**
      * @return iterable<Model\Grootboekmutatie>
      */
-    public function findAll(?ODataRequestDataInterface $ODataRequestData = null, bool $fetchAll = false, iterable $previousResults = null): iterable
+    public function findAll(?ODataRequestDataInterface $ODataRequestData = null, bool $fetchAll = false, ?iterable $previousResults = null): iterable
     {
         $request = new Request\GrootboekmutatieRequest();
         $mapper = new Mapper\GrootboekmutatieMapper();
