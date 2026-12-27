@@ -180,4 +180,4 @@ All of the following must pass before merging:
 1. `composer validate --strict`
 2. PHP lint (`php -l` on all files)
 3. `vendor/bin/phpunit --fail-on-risky`
-4. `vendor/bin/phpstan analyse --level 0 src tests` (on PHP 8.5; known errors are in `phpstan-baseline.neon`)
+4. `vendor/bin/phpstan analyse --level 0 src tests` (on PHP 8.5)
