@@ -21,7 +21,7 @@ class SnelstartApiErrorException extends \RuntimeException
                 }
             }
 
-            return new static(implode("\n", $errorMessages), 400);
+            return new self(implode("\n", $errorMessages), 400);
         }
 
         if (isset($body[0])) {
@@ -31,14 +31,14 @@ class SnelstartApiErrorException extends \RuntimeException
                 $errorMessages[] = sprintf("%s: %s", $bodyErrorItem["errorCode"], $bodyErrorItem["message"]);
             }
 
-            return new static(implode("\n", $errorMessages), 400);
+            return new self(implode("\n", $errorMessages), 400);
         }
 
         // Inconsistent...
         if (isset($body["Message"]) || isset($body["message"])) {
-            return new static($body["Message"] ?? $body["message"], 400);
+            return new self($body["Message"] ?? $body["message"], 400);
         }
 
-        throw new static("Unknown exception. Message body: " . \json_encode($body), 400);
+        throw new self("Unknown exception. Message body: " . \json_encode($body), 400);
     }
 }
