@@ -6,7 +6,7 @@ PHP client library to use the Snelstart B2B API.
 __Note that this library is not created, or maintained, by Snelstart.__
 
 # Pre-word
-This release will support both version 1 and version 2. Version 1 is considered deprecated, as Snelstart does not activly promote it anymore. Instructions on how to upgrade will be added when the next release takes place.
+This library only supports version 2 of the API. Version 1 is no longer available at Snelstart. See [UPGRADE.md](UPGRADE.md) if you still use the classes for version 1.
 
 # Installation
 Installation is easy as 1, 2, 3 thanks to Composer.

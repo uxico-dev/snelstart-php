@@ -106,14 +106,14 @@ $inkoopboeking->setLeverancier($leverancier)
     ->setFactuurnummer("inkoop-factuur-1")
     ->setFactuurbedrag($invoiceAmountIncl)
     ->setBoekingsregels([
-        (new \SnelstartPHP\Model\Boekingsregel())
+        (new \SnelstartPHP\Model\V2\Boekingsregel())
             ->setBedrag($invoiceAmountExcl)
             ->setOmschrijving("Description")
             ->setBtwSoort(\SnelstartPHP\Model\Type\BtwSoort::HOOG())
             ->setGrootboek($inkoopGroot)
     ])
     ->setBtw([
-        (new \SnelstartPHP\Model\Btwregel(\SnelstartPHP\Model\Type\BtwRegelSoort::INKOPENHOOG(), $invoiceAmountIncl->subtract($invoiceAmountExcl)))
+        (new \SnelstartPHP\Model\V2\Btwregel(\SnelstartPHP\Model\Type\BtwRegelSoort::INKOPENHOOG(), $invoiceAmountIncl->subtract($invoiceAmountExcl)))
     ])
 ;
 
